@@ -48,6 +48,14 @@ export async function fakeCamera(page) {
         pen.drawImage(card, 0, share * 840, 1200, 840 / 150 + 1, 240 - width / 2 + shake, 300 + row, width, 1.5);
       }
     }, 33);
+    // Where is the creature on the screen right now? Used to tap it.
+    window.placeOfCreature = () => {
+      const stage = [...document.querySelectorAll("[deep-sea]")]
+        .map((entity) => entity.components["deep-sea"])
+        .find((item) => item.root.visible && item.mixer);
+      const point = stage.tapBox.getWorldPosition(new AFRAME.THREE.Vector3()).project(document.querySelector("a-scene").camera);
+      return [(point.x + 1) / 2 * innerWidth, (1 - point.y) / 2 * innerHeight];
+    };
     navigator.mediaDevices.getUserMedia = async () => picture.captureStream(30);
   });
 }

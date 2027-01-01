@@ -276,6 +276,11 @@ dialog img { width: auto; max-height: 66dvh; margin: 0 auto 1rem; }
 
 .depth-name, .stage-choices button, .catalogue strong { overflow-wrap: normal; }
 
+/* On the red bar, dark text is easier to read than light. */
+.depth-bars li:nth-child(n+5) a[aria-current] .depth-name,
+.depth-bars li:nth-child(n+5) a:hover .depth-name,
+.depth-bars li:nth-child(n+5) a:focus-visible .depth-name { color: var(--abyss); }
+
 .archive-section figure + figure { margin-top: 3rem; }
 .archive-section img { width: 100%; max-width: 70rem; background: #fff; }
 .archive-section .tall { max-width: 44rem; }

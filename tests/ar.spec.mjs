@@ -5,9 +5,6 @@ import { EXHIBITS, PHONE, fakeCamera, watchForProblems } from "./helpers.mjs";
 
 test.use(PHONE);
 
-const visibleStage = () => [...document.querySelectorAll("[deep-sea]")]
-  .map((entity) => entity.components["deep-sea"]).find((stage) => stage.root.visible && stage.mixer);
-
 for (const exhibit of EXHIBITS) {
   test("card: " + exhibit.name, async ({ page }) => {
     const problems = watchForProblems(page);
@@ -22,11 +19,7 @@ for (const exhibit of EXHIBITS) {
     await page.waitForTimeout(2600);
 
     // Tap the creature where it is on the screen.
-    const place = await page.evaluate("(" + (() => {
-      const stage = (FIND)();
-      const point = stage.tapBox.getWorldPosition(new AFRAME.THREE.Vector3()).project(document.querySelector("a-scene").camera);
-      return [(point.x + 1) / 2 * innerWidth, (1 - point.y) / 2 * innerHeight];
-    }).toString().replace("FIND", visibleStage.toString()) + ")()");
+    const place = await page.evaluate(() => placeOfCreature());
     await page.touchscreen.tap(...place);
     await expect(page.locator("#hint")).toContainText(exhibit.line);
 

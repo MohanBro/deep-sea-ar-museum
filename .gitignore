@@ -3,3 +3,11 @@
 
 # Vercel local settings
 .vercel
+
+# Packages and test output
+node_modules/
+test-results/
+playwright-report/
+
+# Large original models, downloaded by tools/prepare-models.mjs
+tools/originals/

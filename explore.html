@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Explore in 3D | Deep Sea AR Museum</title>
+  <meta name="description" content="Look around eight deep-sea animals in 3D. No camera needed.">
+  <meta name="theme-color" content="#060b0e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <!-- These come before the scene, because the scene uses what they define. -->
+  <script src="js/exhibits.js"></script>
+  <script src="js/captions.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/stage.js"></script>
+</head>
+<body class="stage-page">
+  <a class="skip" href="#choices">Skip to the list of creatures</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Deep Sea AR Museum</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="exhibits.html">Exhibits</a></li>
+        <li><a href="explore.html" aria-current="page">In 3D</a></li>
+        <li><a href="ar.html">In AR</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stage">
+      <a-scene embedded
+               background="color: #060b0e"
+               renderer="toneMapping: ACESFilmic; antialias: true; colorManagement: true"
+               shadow="type: pcfsoft"
+               light="defaultLightsEnabled: false"
+               xr-mode-ui="enabled: false"
+               device-orientation-permission-ui="enabled: false"
+               keyboard-shortcuts="enterVR: false"
+               loading-screen="enabled: false">
+        <!-- The card lies flat, so the room is turned a quarter turn. -->
+        <a-entity id="room" rotation="-90 0 0" museum-table></a-entity>
+        <a-entity id="eye" camera="fov: 42; near: 0.2; far: 40" look-controls="enabled: false" wasd-controls="enabled: false" look-around></a-entity>
+      </a-scene>
+    </div>
+
+    <div class="stage-label">
+      <h1 id="name">Explore in 3D</h1>
+      <p class="latin" id="latin"></p>
+      <p class="line" id="line"></p>
+      <p class="small"><a id="more" href="exhibits.html">Read its label</a></p>
+    </div>
+
+    <p class="stage-message" id="stage-message" role="status"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+
+    <div class="stage-tools">
+      <button class="tool" id="listen" type="button" aria-pressed="false">Listen</button>
+      <button class="tool" id="mute" type="button"></button>
+    </div>
+
+    <nav class="stage-choices" aria-label="Choose a creature">
+      <ul id="choices" tabindex="-1"></ul>
+    </nav>
+  </main>
+
+  <script src="js/explore.js"></script>
+</body>
+</html>

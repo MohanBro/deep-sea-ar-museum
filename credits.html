@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Credits | Deep Sea AR Museum</title>
+  <meta name="description" content="The artists, museums and free software behind the Deep Sea AR Museum.">
+  <meta name="theme-color" content="#060b0e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Deep Sea AR Museum</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="exhibits.html">Exhibits</a></li>
+        <li><a href="explore.html">In 3D</a></li>
+        <li><a href="ar.html">In AR</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-title">
+      <h1>Credits</h1>
+      <p>This museum stands on other people's generous work. Everything here is free to use, and these are the people who made it.</p>
+    </div>
+    <div class="prose">
+      <h2>3D models</h2>
+      <p>All eight are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> on Sketchfab.</p>
+      <ul id="models"></ul>
+
+      <h2>Old pictures</h2>
+      <p>These are in the public domain and come from Wikimedia Commons. The cards use the same pictures, cropped and with a name added.</p>
+      <ul id="plates"></ul>
+
+      <h2>Other pictures</h2>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Bathynomus_giganteus_hi-res.jpg">Photo of a living giant isopod</a> by NOAA, public domain.</li>
+        <li><a href="https://www.phylopic.org/images/37536a9c-db56-42d3-8923-8c5ffdfa637b">Outline of a person</a> from PhyloPic, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</li>
+      </ul>
+
+      <h2>Voice and sound</h2>
+      <p>The narrator is a computer voice: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, free and open source (Apache 2.0). The sound of the sea and the bubbles is made by the browser itself.</p>
+
+      <h2>Type</h2>
+      <p><a href="https://github.com/googlefonts/ibarrareal">Ibarra Real Nova</a> and <a href="https://github.com/googlefonts/Libre-Franklin">Libre Franklin</a>, both under the SIL Open Font License.</p>
+
+      <h2>Software</h2>
+      <ul>
+        <li><a href="https://aframe.io">A-Frame</a>, for 3D scenes (MIT)</li>
+        <li><a href="https://github.com/hiukim/mind-ar-js">MindAR</a>, for finding the cards (MIT)</li>
+        <li><a href="https://modelviewer.dev">model-viewer</a> by Google, for viewing in your room (Apache 2.0)</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>A student project, not a real museum building.</p>
+    <nav aria-label="More">
+      <ul>
+        <li><a href="cards.html">Printable cards</a></li>
+        <li><a href="credits.html">Credits</a></li>
+        <li><a href="https://github.com/MohanBro/deep-sea-ar-museum">Code on GitHub</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="js/exhibits.js"></script>
+  <script src="js/parts.js"></script>
+  <script src="js/credits-page.js"></script>
+</body>
+</html>

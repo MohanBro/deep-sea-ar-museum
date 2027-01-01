@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exhibits | Deep Sea AR Museum</title>
+  <meta name="description" content="Eight deep-sea animals, placed at the depths where they live.">
+  <meta name="theme-color" content="#060b0e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Deep Sea AR Museum</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="exhibits.html" aria-current="page">Exhibits</a></li>
+        <li><a href="explore.html">In 3D</a></li>
+        <li><a href="ar.html">In AR</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <div class="page-title">
+      <h1>Who lives where</h1>
+      <p>Each bar shows the depths where an animal usually lives. The chart is drawn to scale, from the surface down to 4,000 metres.</p>
+    </div>
+    <div id="guide" class="full-guide"></div>
+    <p class="small quiet">Light zones: <a href="https://oceanservice.noaa.gov/facts/light_travel.html">US National Ocean Service</a>. Depths: see each animal's page.</p>
+
+    <h2 class="catalogue-title">Catalogue</h2>
+    <ul class="catalogue" id="catalogue"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <p>A student project, not a real museum building.</p>
+    <nav aria-label="More">
+      <ul>
+        <li><a href="cards.html">Printable cards</a></li>
+        <li><a href="credits.html">Credits</a></li>
+        <li><a href="https://github.com/MohanBro/deep-sea-ar-museum">Code on GitHub</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="js/exhibits.js"></script>
+  <script src="js/parts.js"></script>
+  <script src="js/exhibits-page.js"></script>
+</body>
+</html>

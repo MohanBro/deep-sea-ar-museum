@@ -1,71 +1,83 @@
 # Deep Sea AR Museum
 
-Point your phone at a printed card and a 3D sea creature appears on it. Tap the creature to read a few facts about it. It runs in the browser, so there is no app to install.
+Eight deep-sea animals you can look around in 3D, or bring up out of a printed card with your phone. The card seems to open into deep water, and the animal swims up through it. It runs in the browser, so there is no app to install.
 
-**Live site:** https://mohanbro.github.io/deep-sea-ar-museum/
+**Live site:** https://deep-sea-ar-museum.vercel.app
 
-**Demo video:** coming soon
+![The home page: a large anglerfish in the dark beside the museum's name](docs/home.jpg)
 
-| Welcome | Jellyfish | Giant squid | Facts |
-| --- | --- | --- | --- |
-| ![Welcome page with instructions and a Start button](docs/welcome.jpg) | ![A pink jellyfish floating above its card](docs/jellyfish.jpg) | ![A giant squid floating above its card](docs/giant-squid.jpg) | ![An anglerfish above its card, with a panel of facts below](docs/anglerfish-panel.jpg) |
+| On a card | In the 3D explorer |
+| --- | --- |
+| ![An anglerfish swimming above an opening in its card](docs/ar.jpg) | ![A giant squid above its card in the 3D explorer](docs/explorer.jpg) |
 
-These screenshots were taken in a desktop browser with a simulated camera.
+These pictures were taken in a desktop browser. The one on the left uses a simulated camera.
 
 ## Try it
 
-1. Open the [museum cards](https://mohanbro.github.io/deep-sea-ar-museum/cards.html) and print them, or leave them open on a computer screen.
-2. Open the live site on your phone, tap **Start** and allow the camera.
-3. Point the phone at a card.
-4. Tap the creature.
+1. Open the [cards](https://deep-sea-ar-museum.vercel.app/cards.html) and print them, or leave one open on a computer screen.
+2. On your phone, open [the AR page](https://deep-sea-ar-museum.vercel.app/ar.html) and start the camera.
+3. Point the phone at a card, then tap the animal.
+
+No camera? Use the [3D explorer](https://deep-sea-ar-museum.vercel.app/explore.html).
+
+## What is inside
+
+- Eight animals, each with facts, sources, real size, depth and an old picture from the archive
+- An AR scene with an opening into water, soft shadows, drifting specks, bubbles and light that fades with depth
+- Photos that combine the camera picture and the animal
+- "View in your room" at real size, on phones that support it
+- Narration with captions, and a sea sound made by the browser
+- A journal of the animals you have found, stored only on your device
 
 ## How it works
 
-1. **Before the site goes live**, each card picture is turned into a list of its distinctive points, such as corners and texture. All three cards are stored in one file, `targets.mind`.
-2. **On the phone**, MindAR looks for those points in the camera picture. When enough match, it works out where the card is and how it is tilted.
-3. **A-Frame** draws the 3D creature in that position, on top of the camera video.
-4. **A tap** sends an invisible line from the finger into the 3D scene. If it hits a creature's tap box, the fact panel opens.
-
-All of this happens on the phone. The camera picture is not uploaded.
-
-The anglerfish model came with its own swimming animation. The jellyfish and squid models did not, so `js/sway.js` moves their tentacles by pushing each point of the model sideways along a wave.
+The [How it works](https://deep-sea-ar-museum.vercel.app/how-it-works.html) page explains it in plain words. In short: MindAR finds the card in the camera picture, A-Frame draws the 3D scene on it, and an invisible sheet with a hole hides everything below the card except through the opening.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The welcome page and the AR scene |
-| `cards.html` | The cards, ready to print |
-| `js/exhibits.js` | The list of creatures: names, facts, sources, models |
-| `js/app.js` | Starts the camera, builds the creatures, shows messages and facts |
-| `js/sway.js` | The tentacle movement |
-| `css/style.css` | The layout and colours |
-| `assets/cards/` | Card pictures |
-| `assets/models/` | 3D models (GLB) |
-| `assets/targets/targets.mind` | What MindAR uses to recognise the cards |
+| `js/exhibits.js` | Every animal: facts, sources, sizes, depths, credits. Start here |
+| `js/stage.js` | The underwater scene, used by both AR and the explorer |
+| `js/ar.js` | The camera page: found and lost cards, facts, photos |
+| `js/explore.js` | The 3D explorer: looking around, choosing an animal |
+| `js/sound.js` | Sea sound, bubbles, narration and captions |
+| `js/journal.js` | Remembers what you have found |
+| `js/parts.js` | The depth guide and the size picture |
+| `js/creature.js`, `js/home.js` and others | One small file for each page |
+| `css/style.css` | The design. The plan behind it is in [DESIGN.md](DESIGN.md) |
+| `tools/` | Scripts that prepared the models, pictures and voice. The site does not need them to run |
+| `tests/` | Automatic tests |
 
 ## Run it on your computer
 
-Browsers block the camera on pages opened as files, so start a small web server in this folder:
+You need [Node.js](https://nodejs.org).
 
 ```
-python3 -m http.server 8000
+npm start
 ```
 
-Then open http://localhost:8000 and use your webcam. Phones need an https address, so test on a phone with the live site.
+Then open http://localhost:8000. There is nothing to build.
 
-## Add a creature
+To run the tests (they use Google Chrome):
 
-1. Put its card picture in `assets/cards/` and its GLB model in `assets/models/`.
-2. Open the [MindAR compiler](https://hiukim.github.io/mind-ar-js-doc/tools/compile) and add **all** the cards together, in this order: anglerfish, jellyfish, giant squid, then the new one.
-3. Download the result and replace `assets/targets/targets.mind`.
-4. Add an entry to `js/exhibits.js`. The new card's `targetIndex` is 3, because counting starts at 0.
-5. Add the card to `cards.html`, and the creator and licence to `CREDITS.md`.
+```
+npm install
+npm test
+```
+
+The tests use a simulated camera. They prove that the code works, not that every phone does.
+
+## Add an animal
+
+1. Put its card picture in `assets/cards/` and its model in `assets/models/`.
+2. Open the [MindAR compiler](https://hiukim.github.io/mind-ar-js-doc/tools/compile) and add **all** the cards, in the order of their `card` numbers in `js/exhibits.js`. The new one goes last.
+3. Save the result as `assets/targets/targets.mind`.
+4. Add an entry to `js/exhibits.js`, and copy one of the files in `creatures/`, changing the id and name.
+5. Record its creator and licence in `CREDITS.md`.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with [MindAR 1.2.5](https://hiukim.github.io/mind-ar-js-doc/), [A-Frame 1.5.0](https://aframe.io/) and [A-Frame Extras 7.0.0](https://github.com/c-frame/aframe-extras).
+HTML, CSS and JavaScript, with [A-Frame 1.5.0](https://aframe.io), [MindAR 1.2.5](https://github.com/hiukim/mind-ar-js) and [model-viewer 4.4.0](https://modelviewer.dev).
 
-## Credits
-
-The models and card pictures are by other people. See [CREDITS.md](CREDITS.md) for creators and licences. The sources for each fact are listed in the app and in `js/exhibits.js`.
+The models and pictures were made by other people. [CREDITS.md](CREDITS.md) names them all.

@@ -1,0 +1,7 @@
+tests
+tools
+docs
+node_modules
+test-results
+playwright-report
+*.md

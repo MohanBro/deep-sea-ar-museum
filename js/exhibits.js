@@ -22,7 +22,7 @@ const EXHIBITS = [
     latin: "Pelagia noctiluca",
     kind: "Jellyfish",
     line: "A jellyfish that glows when it is touched.",
-    intro: "Its scientific name comes from the Latin for open ocean, night and light. It lives up to that name: its glow is often seen at night.",
+    intro: "Its scientific name comes from words for the sea, night and light. It lives up to that name: its glow is often seen at night.",
     facts: [
       { text: "If something disturbs it, it lights up. It can also leave glowing mucus behind.", source: 1 },
       { text: "It has eight thin stinging tentacles, and four frilled arms that hang from its mouth.", source: 1 },

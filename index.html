@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <!-- Makes the page fit the phone's real width instead of a zoomed-out desktop view.
+       viewport-fit=cover lets us use the area around the iPhone notch. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Deep Sea AR Museum</title>
+  <meta name="description" content="Point your phone at a printed card and a deep sea creature appears on it.">
+  <meta name="theme-color" content="#04141f">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "defer" means: run this only after the whole page has been read,
+       so the script can safely find the buttons below. -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- SCREEN 1: the welcome page. Visible when the site opens. -->
+  <main id="welcome-screen" class="screen">
+    <h1>Deep Sea AR Museum</h1>
+    <p class="intro">Meet creatures from the deep ocean, right on your table.</p>
+
+    <h2>How to visit</h2>
+    <ol>
+      <li>Have a printed museum card ready, on a flat surface in good light.</li>
+      <li>Tap <strong>Start</strong> and allow the camera when your phone asks.</li>
+      <li>Point your phone at the card until a creature appears.</li>
+      <li>Tap the creature to learn about it.</li>
+    </ol>
+
+    <button id="start-button" type="button">Start</button>
+  </main>
+
+  <!-- SCREEN 2: where the camera will go. "hidden" keeps it invisible until Start is tapped.
+       For now it only holds a placeholder message; Step 2 puts the AR scene here. -->
+  <section id="ar-screen" class="screen" aria-label="AR view" hidden>
+    <p id="ar-message" tabindex="-1">The camera view will go here in Step 2.</p>
+    <button id="back-button" type="button">Back</button>
+  </section>
+
+</body>
+</html>

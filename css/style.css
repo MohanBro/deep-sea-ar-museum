@@ -1,0 +1,102 @@
+/* Colours are named once here, so changing the theme means editing one place. */
+:root {
+  --deep: #04141f;      /* page background */
+  --text: #e8f4f6;      /* main text */
+  --muted: #a9c3cb;     /* softer text */
+  --glow: #7df0d0;      /* buttons and numbers, like bioluminescence */
+}
+
+/* Count padding as part of an element's width, which makes sizes easier to predict. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* Both screens share this layout: one centred column that fills the phone. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 32rem;
+  margin: 0 auto;
+
+  /* vh is the fallback for older browsers. svh is better on phones because it
+     allows for the browser's address bar. */
+  min-height: 100vh;
+  min-height: 100svh;
+
+  /* env(safe-area-inset-...) is the space taken by the notch and home bar.
+     max() picks whichever is larger: our normal padding or that space. */
+  padding: max(1.5rem, env(safe-area-inset-top))
+           max(1.5rem, env(safe-area-inset-right))
+           max(1.5rem, env(safe-area-inset-bottom))
+           max(1.5rem, env(safe-area-inset-left));
+}
+
+/* "display: flex" above would override the HTML "hidden" attribute,
+   so we say clearly that hidden screens must not show. */
+.screen[hidden] {
+  display: none;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+}
+
+ol {
+  margin: 0 0 2rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+li::marker {
+  color: var(--glow);
+  font-weight: 700;
+}
+
+button {
+  width: 100%;
+  min-height: 3.25rem;   /* big enough to tap comfortably with a thumb */
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--glow);
+  color: var(--deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* A visible outline for people who use a keyboard instead of touch. */
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+#ar-message {
+  text-align: center;
+  outline: none;
+}

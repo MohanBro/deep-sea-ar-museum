@@ -1,0 +1,5 @@
+# macOS folder settings, not part of the project
+.DS_Store
+
+# Vercel local settings
+.vercel

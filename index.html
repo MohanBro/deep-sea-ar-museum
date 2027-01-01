@@ -10,37 +10,106 @@
   <title>Deep Sea AR Museum</title>
   <meta name="description" content="Point your phone at a printed card and a deep sea creature appears on it.">
   <meta name="theme-color" content="#04141f">
-
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- "defer" means: run this only after the whole page has been read,
-       so the script can safely find the buttons below. -->
+  <!-- A-Frame: lets us write 3D scenes as HTML tags (a-scene, a-entity, ...).
+       It must load before anything that adds to it, and before <a-scene> below. -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <!-- MindAR: finds our cards in the camera picture and moves 3D content onto them. -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- A-Frame Extras: adds "animation-mixer", which plays animations saved inside GLB files. -->
+  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.loaders.min.js"></script>
+  <!-- Our own A-Frame component that makes tentacles sway. -->
+  <script src="js/sway.js"></script>
+
+  <!-- "defer" means: run these only after the whole page has been read, in this order.
+       app.js needs the EXHIBITS list, so exhibits.js comes first. -->
+  <script src="js/exhibits.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
 
-  <!-- SCREEN 1: the welcome page. Visible when the site opens. -->
+  <!-- SCREEN 1: the welcome page. -->
   <main id="welcome-screen" class="screen">
     <h1>Deep Sea AR Museum</h1>
     <p class="intro">Meet creatures from the deep ocean, right on your table.</p>
 
     <h2>How to visit</h2>
     <ol>
-      <li>Have a printed museum card ready, on a flat surface in good light.</li>
+      <li><a href="cards.html">Get the museum cards</a>. Print them, or open them on another screen.</li>
       <li>Tap <strong>Start</strong> and allow the camera when your phone asks.</li>
-      <li>Point your phone at the card until a creature appears.</li>
+      <li>Point your phone at a card until a creature appears.</li>
       <li>Tap the creature to learn about it.</li>
     </ol>
 
     <button id="start-button" type="button">Start</button>
+    <p class="small">The camera picture stays on your phone. This site does not record or upload it.</p>
   </main>
 
-  <!-- SCREEN 2: where the camera will go. "hidden" keeps it invisible until Start is tapped.
-       For now it only holds a placeholder message; Step 2 puts the AR scene here. -->
-  <section id="ar-screen" class="screen" aria-label="AR view" hidden>
-    <p id="ar-message" tabindex="-1">The camera view will go here in Step 2.</p>
+  <!-- SCREEN 2: the AR view. It sits behind the welcome page until Start is tapped.
+       MindAR puts the camera video inside this same box, behind the 3D scene. -->
+  <section id="ar-screen" aria-label="AR view">
+
+    <!-- What the settings mean:
+         imageTargetSrc          the file describing what our cards look like
+         autoStart: false        wait for the Start button before using the camera
+         uiLoading/Scanning/Error: no   we show our own messages instead of MindAR's
+         embedded                keep the scene inside its box, not forced full screen -->
+    <a-scene
+      embedded
+      mindar-image="imageTargetSrc: assets/targets/targets.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no"
+      color-space="sRGB"
+      renderer="colorManagement: true; alpha: true"
+      xr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false">
+
+      <!-- The virtual camera stays still: MindAR moves the creatures, not the camera.
+           cursor + raycaster turn a tap on the screen into a "click" on a 3D object,
+           but only on objects with class="tappable". -->
+      <a-camera
+        position="0 0 0"
+        look-controls="enabled: false"
+        wasd-controls="enabled: false"
+        cursor="fuse: false; rayOrigin: mouse"
+        raycaster="near: 10; far: 10000; objects: .tappable"></a-camera>
+
+      <!-- Soft light from everywhere, plus one "lamp" so shapes have light and dark sides. -->
+      <a-entity light="type: ambient; color: #cfe8ff; intensity: 1"></a-entity>
+      <a-entity light="type: directional; color: #ffffff; intensity: 1.6" position="1 2 3"></a-entity>
+
+      <!-- app.js adds one target per creature here, using the list in exhibits.js. -->
+    </a-scene>
+
     <button id="back-button" type="button">Back</button>
+
+    <!-- Shown while the camera, card file and 3D models are getting ready. -->
+    <div id="loading" class="cover" role="status" hidden>
+      <div class="spinner"></div>
+      <p id="loading-text">Getting the museum ready. Allow the camera if your phone asks.</p>
+    </div>
+
+    <!-- Shown if the camera could not be opened. app.js fills in the text. -->
+    <div id="camera-error" class="cover" role="alert" hidden>
+      <h2 id="error-title"></h2>
+      <p id="error-text"></p>
+      <button id="retry-button" type="button">Try again</button>
+    </div>
+
+    <!-- The hint at the bottom. It is a button, so once a creature is found
+         people can also tap here (or use a screen reader) to open its facts. -->
+    <button id="hint" type="button" disabled hidden>Point your camera at a museum card</button>
+
+    <!-- The fact panel. app.js fills it in for whichever creature was tapped. -->
+    <article id="info-panel" aria-labelledby="info-name" hidden>
+      <button id="close-button" type="button" aria-label="Close facts">&times;</button>
+      <h2 id="info-name" tabindex="-1"></h2>
+      <p id="info-latin"></p>
+      <ul id="info-facts"></ul>
+      <p class="small">Sources: <span id="info-sources"></span></p>
+    </article>
   </section>
 
+  <noscript>This museum needs JavaScript. Please turn it on in your browser settings.</noscript>
 </body>
 </html>

@@ -20,7 +20,7 @@ body {
   line-height: 1.5;
 }
 
-/* Both screens share this layout: one centred column that fills the phone. */
+/* The welcome page: one centred column that fills the phone. */
 .screen {
   display: flex;
   flex-direction: column;
@@ -41,10 +41,10 @@ body {
            max(1.5rem, env(safe-area-inset-left));
 }
 
-/* "display: flex" above would override the HTML "hidden" attribute,
-   so we say clearly that hidden screens must not show. */
-.screen[hidden] {
-  display: none;
+/* Rules like "display: flex" override the HTML "hidden" attribute,
+   so we say clearly that hidden things must never show. */
+[hidden] {
+  display: none !important;
 }
 
 h1 {
@@ -73,7 +73,16 @@ li {
   padding-left: 0.25rem;
 }
 
-li::marker {
+a {
+  color: var(--glow);
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+ol li::marker {
   color: var(--glow);
   font-weight: 700;
 }
@@ -96,7 +105,173 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-#ar-message {
+/* ---------- AR view ---------- */
+
+/* Fills the whole window. It stays invisible (but keeps its
+   size, which the 3D scene needs) until app.js adds the class "active". */
+#ar-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  isolation: isolate;    /* keeps MindAR's camera video inside this box */
+  background: #000;
+}
+
+#ar-screen.active {
+  visibility: visible;
+}
+
+a-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Covers the AR view for the loading and error messages. */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 5rem 1.5rem;
+  background: var(--deep);
   text-align: center;
+}
+
+.cover > * {
+  max-width: 26rem;
+  margin: 0;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 4px solid #1d4250;
+  border-top-color: var(--glow);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#back-button {
+  position: absolute;
+  z-index: 3;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  width: auto;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  background: var(--deep);
+  color: var(--text);
+}
+
+#hint {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 1.25rem;
+  text-wrap: balance;    /* avoids one lonely word on the second line */
+}
+
+/* While searching, the hint is a message and not something to press. */
+#hint:disabled {
+  background: var(--deep);
+  color: var(--text);
+  font-weight: 400;
+  cursor: default;
+}
+
+#info-panel {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 32rem;
+  max-height: 60%;       /* leave room to keep seeing the creature */
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem max(1rem, env(safe-area-inset-bottom));
+  border-radius: 1rem 1rem 0 0;
+  background: var(--deep);
+  font-size: 1rem;
+}
+
+#info-name {
+  margin: 0 3rem 0 0;    /* keeps long names clear of the close button */
   outline: none;
+}
+
+#info-latin {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#info-facts {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+#info-facts li {
+  margin-bottom: 0.5rem;
+}
+
+#info-sources a + a::before {
+  content: ", ";
+}
+
+#info-panel .small {
+  margin: 0;
+}
+
+#close-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+/* ---------- Cards page ---------- */
+
+.cards-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.cards-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 2rem;
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none; }
+  .cards-page { max-width: none; padding: 0; }
+  /* About 11.5 cm wide, so all three cards fit on one sheet. */
+  .cards-page img { width: 11.5cm; margin: 0 auto 0.5cm; break-inside: avoid; }
+}
+
+/* Some people get motion sick, so slow the spinner if they asked for less movement. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 4s; }
 }

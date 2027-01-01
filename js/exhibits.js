@@ -6,7 +6,9 @@
 // depth        usual: the range where it normally lives, in metres. Also: a note
 // size         metres: how long the 3D model is in real life. label: what we say on the page
 // facts        each one names its source by number, counting from 1 in "sources"
-// motion       how it moves in the AR scene (see js/stage.js)
+// artist       who made the 3D model, and what we changed (all are CC BY 4.0)
+// plate        the old picture from the archive
+// motion       how it behaves in the AR scene (see js/stage.js). size: its length in cards
 // narration    what the recorded voice says. Each sentence is also a caption
 //
 // The order here is the order of the exhibition: shallowest first, by the deepest
@@ -35,13 +37,19 @@ const EXHIBITS = [
       { label: "Marine Invertebrates of Bermuda", url: "https://www.thecephalopodpage.org/MarineInvertebrateZoology/Pelagianoctiluca.html" },
       { label: "Wikipedia, citing Canepa and others, 2014", url: "https://en.wikipedia.org/wiki/Pelagia_noctiluca" }
     ],
+    artist: {
+      title: "Jellyfish_001", name: "n-",
+      url: "https://sketchfab.com/3d-models/jellyfish-001-d89af687535340609df38ef3325b285a",
+      changes: "made smaller, given bones and a swimming movement, and given a clearer bell"
+    },
     modelNote: "The artist did not name a species. This model has more tentacles than the eight of a real mauve stinger, and its bell is drawn about 10 cm wide.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_98.jpg",
       alt: "A plate of red and cream jellyfish on a dark green background, arranged in a symmetrical pattern.",
       caption: "Ernst Haeckel drew jellyfish like jewels. This is plate 98 of his Kunstformen der Natur, 1904.",
       shape: "tall"
     },
-    motion: { style: "drift", size: 0.62 },
+    motion: { style: "drift", size: 0.62, brightness: 1.1, glow: "#3aa0ff", height: 0.3 },
     narration: [
       "This is the mauve stinger, a jellyfish of the open sea.",
       "Touch it in the dark, and it glows.",
@@ -73,52 +81,24 @@ const EXHIBITS = [
       { label: "NOAA Fisheries", url: "https://www.fisheries.noaa.gov/species/chambered-nautilus" },
       { label: "Animal Diversity Web", url: "https://animaldiversity.org/accounts/Nautilus_pompilius/" }
     ],
+    artist: {
+      title: "Nautilus 3D Model", name: "Skache",
+      url: "https://sketchfab.com/3d-models/nautilus-3d-model-3588500d9a9e410497f8cd97d9863ccb",
+      changes: "made smaller, and given bones and a swimming movement"
+    },
     modelNote: "The model shows far fewer tentacles than the 90 or so of a real nautilus.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Extinct_animals_(Page_268)_BHL20384851.jpg",
       alt: "An engraving of a nautilus shell cut in half, showing the empty chambers and the animal sitting in the largest one.",
       caption: "A shell cut open, with the animal in its front room. From E. Ray Lankester's Extinct Animals, 1905.",
       shape: "wide"
     },
-    motion: { style: "drift", size: 0.5 },
+    motion: { style: "drift", size: 0.5, brightness: 0.85 },
     narration: [
       "The nautilus is a cousin of the squid and the octopus, but it lives in a shell.",
       "The shell has more than thirty rooms.",
       "By moving gas between them, the animal can rise and sink.",
       "It comes up to feed at sunset, and goes back down before sunrise."
-    ]
-  },
-  {
-    id: "giant-squid",
-    card: 2,
-    name: "Giant squid",
-    latin: "Architeuthis dux",
-    kind: "Mollusc",
-    line: "Known for centuries, mostly from bodies on beaches.",
-    intro: "Almost everything we know about the giant squid comes from carcasses that washed ashore or were pulled up in fishing nets. Living ones are very hard to find.",
-    facts: [
-      { text: "Giant squid and their cousins, colossal squid, have the largest eyes of any animal: about 25 centimetres across.", source: 1 },
-      { text: "It has eight arms and two much longer feeding tentacles, which shoot out to grab prey.", source: 2 },
-      { text: "Most of the giant squid found so far measured about 11 to 14 metres, including the tentacles.", source: 2 },
-      { text: "It eats deep-sea fish and other kinds of squid.", source: 2 }
-    ],
-    depth: { usual: [200, 1000], note: "An estimate. Few have been seen alive", source: 2 },
-    size: { metres: 11, label: "Most measure 11 to 14 m, tentacles included", source: 2 },
-    sources: [
-      { label: "National Geographic", url: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid" },
-      { label: "Animal Diversity Web", url: "https://animaldiversity.org/accounts/Architeuthis_dux/" }
-    ],
-    modelNote: "The model is a sculptor's study. Its feeding tentacles are shorter than in life, and we added the red colour.",
-    plate: {
-      alt: "A line drawing of a giant squid with its long arms and tentacles looping around it.",
-      caption: "Addison Emery Verrill drew the giant squid in 1882, when few people had seen one.",
-      shape: "wide"
-    },
-    motion: { style: "swim", size: 0.95, backwards: true },
-    narration: [
-      "This is the giant squid. Most measure eleven metres or more, tentacles included.",
-      "Its eyes are about twenty five centimetres across, among the largest of any animal.",
-      "Two long tentacles shoot out to catch its prey.",
-      "Nearly all we know comes from animals that washed ashore."
     ]
   },
   {
@@ -142,18 +122,64 @@ const EXHIBITS = [
       { label: "Australian Museum", url: "https://australian.museum/learn/animals/fishes/goblin-shark-mitsukurina-owstoni/" },
       { label: "Florida Museum", url: "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goblin-shark/" }
     ],
+    artist: {
+      title: "Goblin Shark.zip", name: "CanYuTsai",
+      url: "https://sketchfab.com/3d-models/goblin-sharkzip-778fd6dec71442a2abd468477ecc3a17",
+      changes: "made smaller, coloured, and given bones and a swimming movement"
+    },
     modelNote: "The jaws are shown pulled in. The original model was grey, and we added the pink colour.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Mitsu.JPG",
       alt: "Two drawings of a goblin shark's head, one with its jaws pushed forward and one with them pulled back.",
       caption: "The same head twice, with the jaws pushed out and pulled in. Published in 1909.",
       shape: "wide"
     },
-    motion: { style: "swim", size: 1 },
+    motion: { style: "swim", size: 1, brightness: 0.95 },
     narration: [
       "The goblin shark has a long flat snout, full of sensors that feel electricity.",
       "When prey is close, its jaws spring forward.",
       "No shark we have measured does this faster.",
       "Its pink colour is blood, showing through pale skin."
+    ]
+  },
+  {
+    id: "giant-squid",
+    card: 2,
+    name: "Giant squid",
+    latin: "Architeuthis dux",
+    kind: "Mollusc",
+    line: "Known for centuries, mostly from bodies on beaches.",
+    intro: "Almost everything we know about the giant squid comes from carcasses that washed ashore or were pulled up in fishing nets. Living ones are very hard to find.",
+    facts: [
+      { text: "Giant squid and their cousins, colossal squid, have the largest eyes of any animal: about 25 centimetres across.", source: 1 },
+      { text: "It has eight arms and two much longer feeding tentacles, which shoot out to grab prey.", source: 2 },
+      { text: "Most of the giant squid found so far measured about 11 to 14 metres, including the tentacles.", source: 2 },
+      { text: "It eats deep-sea fish and other kinds of squid.", source: 2 }
+    ],
+    depth: { usual: [200, 1000], note: "An estimate. Few have been seen alive", source: 2 },
+    size: { metres: 11, label: "Most measure 11 to 14 m, tentacles included", source: 2 },
+    sources: [
+      { label: "National Geographic", url: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid" },
+      { label: "Animal Diversity Web", url: "https://animaldiversity.org/accounts/Architeuthis_dux/" }
+    ],
+    artist: {
+      title: "Sculptjanuary 2019, day 1: Giant Squid", name: "mvick13497",
+      url: "https://sketchfab.com/3d-models/sculptjanuary-2019-day-1-giant-squid-1f97e07935bf42e3a9cf1aa02f925d7e",
+      changes: "made smaller, coloured, its arms moved forward, and given bones and a swimming movement"
+    },
+    modelNote: "The model is a sculptor's study. Its feeding tentacles are shorter than in life, and we added the red colour.",
+    plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Architeuthis_dux_Emery_Verrill.jpg",
+      alt: "A line drawing of a giant squid with its long arms and tentacles looping around it.",
+      caption: "Addison Emery Verrill drew the giant squid in 1882, when few people had seen one.",
+      shape: "wide"
+    },
+    motion: { style: "swim", size: 0.95, backwards: true, brightness: 1 },
+    narration: [
+      "This is the giant squid. Most measure eleven metres or more, tentacles included.",
+      "Its eyes are about twenty five centimetres across, among the largest of any animal.",
+      "Two long tentacles shoot out to catch its prey.",
+      "Nearly all we know comes from animals that washed ashore."
     ]
   },
   {
@@ -177,13 +203,19 @@ const EXHIBITS = [
       { label: "Woods Hole Oceanographic Institution", url: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/fangtooth/" },
       { label: "MBARI", url: "https://www.mbari.org/animal/fangtooth/" }
     ],
+    artist: {
+      title: "Fish - Deep Sea", name: "Átila Becker",
+      url: "https://sketchfab.com/3d-models/fish-deep-sea-d0fe35b13c51478f8cc492c9fdccd76b",
+      changes: "made smaller, coloured, and given bones and a swimming movement"
+    },
     modelNote: "A real fangtooth is almost black. We made the model a little lighter so you can see its shape.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Anoplogaster_cornuta1.jpg",
       alt: "A painting of a dark brown fangtooth fish with its mouth open and long teeth showing.",
       caption: "Painted by Emma Kissling for a 1911 report on the Prince of Monaco's deep-sea expeditions.",
       shape: "wide"
     },
-    motion: { style: "swim", size: 0.72 },
+    motion: { style: "swim", size: 0.72, brightness: 1.5 },
     narration: [
       "The fangtooth is only about as long as your hand.",
       "But for its size, it has the biggest teeth in the ocean.",
@@ -211,18 +243,25 @@ const EXHIBITS = [
       { label: "Aquarium of the Pacific", url: "https://www.aquariumofpacific.org/onlinelearningcenter/species/giant_isopod" },
       { label: "Natural History Museum, London", url: "https://www.nhm.ac.uk/discover/giant-isopods-curious-crustaceans-on-the-ocean-floor.html" }
     ],
+    artist: {
+      title: "Giant Isopod", name: "RISD Nature Lab",
+      url: "https://sketchfab.com/3d-models/giant-isopod-46469c568b3743ec8fb4bb711949d49a",
+      changes: "made smaller, and given bones and a slight movement"
+    },
     modelNote: "This is a 3D scan of a real giant isopod, made by the Nature Lab at the Rhode Island School of Design. Its legs do not move.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Les_bathynomes_(Plate_1)_BHL4307291.jpg",
       alt: "An engraving of a giant isopod seen from above, showing the overlapping plates of its shell.",
       caption: "Plate 1 from Milne-Edwards and Bouvier's study of giant isopods, 1902.",
       shape: "wide"
     },
     photo: {
+      url: "https://commons.wikimedia.org/wiki/File:Bathynomus_giganteus_hi-res.jpg",
       alt: "A pale giant isopod on a sandy sea floor behind an orange coral.",
       caption: "A living giant isopod on the sea floor, behind a whip coral.",
       credit: "NOAA, public domain"
     },
-    motion: { style: "crawl", size: 0.72 },
+    motion: { style: "crawl", size: 0.72, brightness: 0.8 },
     narration: [
       "This is a scan of a real giant isopod, a deep-sea relative of the woodlouse.",
       "It waits on the sea floor for food to fall from above.",
@@ -249,13 +288,19 @@ const EXHIBITS = [
     sources: [
       { label: "Australian Museum", url: "https://australian.museum/learn/animals/fishes/pelican-eel-eurypharynx-pelecanoides/" }
     ],
+    artist: {
+      title: "Gulper Eel (Eurypharynx pelecanoides)", name: "SpaceGolby",
+      url: "https://sketchfab.com/3d-models/gulper-eel-eurypharynx-pelecanoides-fbae0106acab48f4869141df9d8c37da",
+      changes: "made smaller, coloured, and given bones and a swimming movement"
+    },
     modelNote: "The mouth is half open. The original model had no colour, so we painted it, including the pink tip of the tail.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Zugmayer1912_Planche_IV.JPG",
       alt: "An old plate of deep-sea fish. A large black gulper eel with its mouth open runs along the bottom.",
       caption: "The gulper eel is the long black fish with the open mouth. Painted by Emma Kissling, 1912.",
       shape: "wide"
     },
-    motion: { style: "swim", size: 1 },
+    motion: { style: "swim", size: 1, brightness: 1.5 },
     narration: [
       "The gulper eel is mostly mouth.",
       "It swallows its prey along with a great gulp of water, then lets the water out through its gills.",
@@ -284,13 +329,19 @@ const EXHIBITS = [
       { label: "Australian Museum", url: "https://australian.museum/learn/animals/fishes/humpback-blackdevil-melanocetus-johnsonii-gunther-1864/" },
       { label: "MBARI", url: "https://www.mbari.org/animal/deep-sea-anglerfish/" }
     ],
+    artist: {
+      title: "Anglerfish", name: "Abby_Holzworth1",
+      url: "https://sketchfab.com/3d-models/anglerfish-5e2f4b2d2e1a4613a008b6caaf40d50c",
+      changes: "made smaller. The movement is the artist's own"
+    },
     modelNote: "The artist did not name a species. The glowing spots along the back are the artist's idea, not something we found in our sources.",
     plate: {
+      url: "https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii4.jpg",
       alt: "An engraving of an anglerfish with a huge open mouth, a swollen belly and a thin lure above its head.",
       caption: "An engraving by A. L. Clément, 1887. The swollen belly hints at how far her stomach can stretch.",
       shape: "wide"
     },
-    motion: { style: "swim", size: 0.66 },
+    motion: { style: "swim", size: 0.66, brightness: 1.5 },
     narration: [
       "There is almost no sunlight here, so the anglerfish brings her own.",
       "The glow comes from bacteria living inside her lure.",

@@ -4,7 +4,7 @@
   "description": "The website itself needs no packages. These are only for running the tests and preparing 3D models.",
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8000",
+    "start": "node tools/serve.mjs",
     "test": "playwright test"
   },
   "devDependencies": {

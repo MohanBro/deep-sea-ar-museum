@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deep-sea anglerfish (Melanocetus johnsonii) | Deep Sea AR Museum</title>
+  <meta name="description" content="She fishes with a light. See it in 3D, at its real size, with sources for every fact.">
+  <meta name="theme-color" content="#060b0e">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- model-viewer: a tag from Google that shows 3D files and opens the phone's AR viewer -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body class="creature-page" data-creature="anglerfish">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">Deep Sea AR Museum</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../exhibits.html">Exhibits</a></li>
+        <li><a href="../explore.html">In 3D</a></li>
+        <li><a href="../ar.html">In AR</a></li>
+        <li><a href="../journal.html">Journal</a></li>
+        <li><a href="../how-it-works.html">How it works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- creature.js fills this page with the text from js/exhibits.js. -->
+  <main id="main">
+    <section class="specimen">
+      <model-viewer id="viewer"
+                    src="../assets/models/anglerfish.glb"
+                    poster="../assets/images/anglerfish.webp"
+                    alt="3D model: deep-sea anglerfish. Drag it, or use the arrow keys, to turn it."
+                    ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed"
+                    camera-controls touch-action="pan-y" disable-zoom interaction-prompt="none"
+                    autoplay animation-name="Swim"
+                    camera-orbit="48deg 80deg 78%"
+                    environment-image="neutral" exposure="0.8" tone-mapping="aces" shadow-intensity="0">
+        <!-- We have our own button, so the built-in one stays hidden. -->
+        <button slot="ar-button" hidden></button>
+        <div slot="progress-bar"></div>
+      </model-viewer>
+      <div class="specimen-label">
+        <h1 id="name">Deep-sea anglerfish</h1>
+        <p class="latin" id="latin">Melanocetus johnsonii</p>
+        <p class="line" id="line">She fishes with a light.</p>
+        <div class="actions">
+          <button class="button main" id="room-button" type="button" hidden>View in your room</button>
+          <button class="button" id="listen" type="button" aria-pressed="false">Listen</button>
+          <a class="button" id="explore-link" href="../explore.html?creature=anglerfish">Open its card in 3D</a>
+        </div>
+        <p class="small quiet" id="room-note" hidden>Shown at its real size. On iPhone the model stays still, because Apple's viewer does not get the movement.</p>
+      </div>
+    </section>
+    <p class="caption" id="caption" aria-live="polite"></p>
+
+    <section class="page label-text">
+      <p class="intro" id="intro"></p>
+      <ul class="facts" id="facts"></ul>
+    </section>
+
+    <section class="page size-section">
+      <h2>Next to you</h2>
+      <p id="size-label"></p>
+      <p class="small quiet" id="size-source"></p>
+      <div id="size"></div>
+    </section>
+
+    <section class="page depth-section">
+      <div>
+        <h2>Where it lives</h2>
+        <p class="range" id="depth-range"></p>
+        <p id="depth-note"></p>
+        <p class="small quiet" id="depth-source"></p>
+      </div>
+      <div id="depth"></div>
+    </section>
+
+    <section class="page archive-section">
+      <h2>From the archive</h2>
+      <div id="archive"></div>
+    </section>
+
+    <section class="page model-section">
+      <h2>About this model</h2>
+      <p id="model-note"></p>
+      <p class="small quiet" id="model-credit"></p>
+    </section>
+
+    <a class="next" id="next" href="../exhibits.html">
+      <span>Back to the surface</span>
+      <strong id="next-name">All exhibits</strong>
+      <img id="next-picture" alt="" loading="lazy">
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <p>A student project, not a real museum building.</p>
+    <nav aria-label="More">
+      <ul>
+        <li><a href="../cards.html">Printable cards</a></li>
+        <li><a href="../credits.html">Credits</a></li>
+        <li><a href="https://github.com/MohanBro/deep-sea-ar-museum">Code on GitHub</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="../js/exhibits.js"></script>
+  <script src="../js/captions.js"></script>
+  <script src="../js/journal.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/parts.js"></script>
+  <script src="../js/creature.js"></script>
+</body>
+</html>

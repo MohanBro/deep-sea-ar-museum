@@ -25,6 +25,9 @@ const SHOTS = {
   "gulper-eel": { from: [1, 0.16, 0.5], moment: 1.5, light: 2.2 }
 };
 
+// The big picture on the home page is an extra, closer shot with less light.
+const HERO = { from: [0.62, -0.02, 1], moment: 0.9, light: 1.15, lens: 15 };
+
 const page404 = (res) => { res.statusCode = 404; res.end(); };
 const server = createServer((req, res) => {
   if (req.url === "/") { res.setHeader("content-type", "text/html"); return res.end("<!doctype html><body></body>"); }
@@ -95,7 +98,7 @@ const photograph = async ({ url, shot, side }) => {
 
   const camera = side
     ? new THREE.OrthographicCamera(-reach * 0.55, reach * 0.55, reach * 0.55, -reach * 0.55, 0.001, reach * 10)
-    : new THREE.PerspectiveCamera(26, 1, reach / 100, reach * 10);
+    : new THREE.PerspectiveCamera(shot.lens || 26, 1, reach / 100, reach * 10);
   const from = side ? (shot.up ? [0, 0, 1] : [1, 0, 0]) : shot.from;
   camera.position.copy(middle).add(new THREE.Vector3(...from).normalize().multiplyScalar(reach * 2.3));
   camera.lookAt(middle);
@@ -105,8 +108,15 @@ const photograph = async ({ url, shot, side }) => {
   return data;
 };
 
-const wanted = process.argv.slice(2);
-for (const name of wanted.length ? wanted : Object.keys(SHOTS)) {
+if (process.argv.length === 2 || process.argv.includes("hero")) {
+  const data = await page.evaluate(photograph, { url: base + "assets/models/anglerfish.glb", shot: HERO, side: false });
+  const picture = await sharp(Buffer.from(data.split(",")[1], "base64")).trim({ threshold: 2 })
+    .webp({ quality: 82, alphaQuality: 90 }).toFile(ROOT + "assets/images/hero.webp");
+  console.log("hero.webp", picture.width + "x" + picture.height, Math.round(picture.size / 1024) + " KB");
+}
+
+const wanted = process.argv.slice(2).filter((name) => name !== "hero");
+for (const name of process.argv.length > 2 ? wanted : Object.keys(SHOTS)) {
   for (const side of [false, true]) {
     const data = await page.evaluate(photograph, { url: base + "assets/models/" + name + ".glb", shot: SHOTS[name], side });
     const out = ROOT + "assets/images/" + name + (side ? "-side" : "") + ".webp";

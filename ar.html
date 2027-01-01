@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>See them in AR | Deep Sea AR Museum</title>
+  <meta name="description" content="Point your phone at a museum card and watch it open into deep water.">
+  <meta name="theme-color" content="#060b0e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- A-Frame: lets us describe a 3D scene with HTML tags. It must come first. -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <!-- MindAR: finds our cards in the camera picture and moves 3D content onto them. -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="js/exhibits.js"></script>
+  <script src="js/captions.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/stage.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Deep Sea AR Museum</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="exhibits.html">Exhibits</a></li>
+        <li><a href="explore.html">In 3D</a></li>
+        <li><a href="ar.html" aria-current="page">In AR</a></li>
+        <li><a href="journal.html">Journal</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="ar-start">
+    <h1>Open a card</h1>
+    <ol>
+      <li><span><a href="cards.html">Print the cards</a>, or show one on another screen.</span></li>
+      <li><span>Start the camera and point your phone at a card.</span></li>
+      <li><span>When a creature comes up, tap it. It reacts.</span></li>
+    </ol>
+    <div class="actions">
+      <button class="button main" id="start" type="button">Start camera</button>
+      <a class="button" href="explore.html">No camera? Explore in 3D</a>
+    </div>
+    <p class="small quiet">The camera picture stays on your phone. This site does not record it or send it anywhere.</p>
+  </main>
+
+  <section id="ar" aria-label="AR view">
+    <!-- imageTargetSrc       the file that describes what our eight cards look like
+         autoStart: false     wait for the Start button before using the camera
+         ui...: no            we show our own messages instead of MindAR's
+         filterMinCF, filterBeta   smoothing. See "Keeping it steady" on the How it works page
+         missTolerance        how many pictures in a row may miss the card before we say it is gone -->
+    <a-scene embedded
+             mindar-image="imageTargetSrc: assets/targets/targets.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.001; filterBeta: 0.1; missTolerance: 10; warmupTolerance: 4"
+             renderer="toneMapping: ACESFilmic; antialias: true; alpha: true; colorManagement: true"
+             shadow="type: pcfsoft"
+             light="defaultLightsEnabled: false"
+             xr-mode-ui="enabled: false"
+             device-orientation-permission-ui="enabled: false"
+             keyboard-shortcuts="enterVR: false">
+      <!-- This camera stays still. MindAR moves the cards' content, not the camera.
+           It must be an "a-camera" tag, because MindAR looks for that name. -->
+      <a-camera look-controls="enabled: false" wasd-controls="enabled: false" position="0 0 0"></a-camera>
+      <!-- ar.js adds one target for each card here. -->
+    </a-scene>
+
+    <div class="ar-top">
+      <button class="tool" id="back" type="button">Close camera</button>
+      <button class="tool" id="mute" type="button"></button>
+    </div>
+
+    <p class="ar-found" id="found" role="status" hidden></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+
+    <div class="ar-bottom" id="controls" hidden>
+      <p class="ar-hint" id="hint" role="status"></p>
+      <div class="row" id="creature-buttons" hidden>
+        <button class="tool" id="facts-button" type="button">Facts</button>
+        <button class="tool" id="listen" type="button" aria-pressed="false">Listen</button>
+        <button class="tool" id="photo-button" type="button">Take a photo</button>
+      </div>
+    </div>
+
+    <aside class="ar-panel" id="panel" aria-labelledby="panel-name" hidden>
+      <h2 id="panel-name" tabindex="-1"></h2>
+      <p class="latin" id="panel-latin"></p>
+      <ul id="panel-facts"></ul>
+      <div class="actions">
+        <button class="tool" id="panel-close" type="button">Close</button>
+        <a class="tool" id="panel-more" target="_blank" rel="noopener">Full label and sources</a>
+      </div>
+    </aside>
+
+    <div class="ar-message" id="loading" role="status">
+      <h2>Opening the camera</h2>
+      <p id="loading-text">Your phone will ask if this site may use the camera. Choose Allow.</p>
+    </div>
+    <div class="ar-message" id="problem" role="alert" hidden>
+      <h2 id="problem-title"></h2>
+      <p id="problem-text"></p>
+      <div class="actions">
+        <button class="button main" id="retry" type="button">Try again</button>
+        <a class="button" href="explore.html">Explore in 3D instead</a>
+      </div>
+    </div>
+
+    <dialog id="photo-dialog" aria-label="Your photo">
+      <img id="photo" alt="Your photo of the creature on its card">
+      <div class="actions">
+        <button class="button main" id="photo-share" type="button">Share or save</button>
+        <a class="button" id="photo-save">Download</a>
+        <button class="button" id="photo-close" type="button">Close</button>
+      </div>
+    </dialog>
+  </section>
+
+  <script src="js/ar.js"></script>
+</body>
+</html>
